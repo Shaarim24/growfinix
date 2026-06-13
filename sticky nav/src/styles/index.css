@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Grotesk', sans-serif;
+  
+  --color-cobalt: #0B3C9B;
+  --color-cobalt-dark: #002FA7;
+  --color-cobalt-light: #1A54CC;
+  --color-construction: #FF5500;
+  --color-construction-light: #FF7733;
+  --color-matte-bg: #F4F4F0;
+  --color-rich-black: #111111;
+  --color-industrial-gray: #8A8A85;
+  --color-industrial-border: #DCDCD6;
+}
+
+/* Custom Base Layer */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-matte-bg);
+    color: var(--color-rich-black);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+}
+
+/* Lenis Easing and Smooth Scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis-prevent {
+  overscroll-behavior: contain;
+}
+
+/* Blueprint Grid Background */
+.blueprint-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(138, 138, 133, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 138, 133, 0.06) 1px, transparent 1px);
+}
+
+.blueprint-grid-accent {
+  background-size: 200px 200px;
+  background-image: 
+    linear-gradient(to right, rgba(138, 138, 133, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 138, 133, 0.12) 1px, transparent 1px);
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  content: "";
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Industrial Corner Marks */
+.corner-mark::before,
+.corner-mark::after,
+.corner-container::before,
+.corner-container::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--color-industrial-gray);
+  border-style: solid;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.corner-mark-tr::before {
+  top: 0;
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+.corner-mark-tl::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.corner-mark-br::before {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+.corner-mark-bl::before {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+
+/* Diagonal Stripe Pattern */
+.stripes-accent {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-construction),
+    var(--color-construction) 10px,
+    var(--color-rich-black) 10px,
+    var(--color-rich-black) 20px
+  );
+}
+
+.stripes-dark {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #1e1e1a,
+    #1e1e1a 6px,
+    #111111 6px,
+    #111111 12px
+  );
+  opacity: 0.15;
+}
+
+/* Mask text reveal animation */
+.text-mask-wrapper {
+  overflow: hidden;
+  display: block;
+}
+
+.text-mask-content {
+  display: block;
+  transform: translateY(100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-matte-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-industrial-gray);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cobalt);
+}
+
+/* Custom Cursor Interactive Glow */
+.cursor-interactive {
+  mix-blend-mode: difference;
+}
+
+/* Keyboard outline accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-construction);
+  outline-offset: 4px;
+}
+
+/* Card Glow Hover */
+.feature-card {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(11, 60, 155, 0.15);
+}
+
+/* Kinetic border animation */
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: var(--color-industrial-border);
+  }
+  50% {
+    border-color: var(--color-cobalt);
+  }
+}
+.kinetic-border {
+  animation: borderGlow 4s infinite ease-in-out;
+}
+
+/* ============================================
+   SCROLL OFFSET: account for fixed navbar
+   ============================================ */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* ============================================
+   PREFERS-REDUCED-MOTION
+   Disable all animations for motion-sensitive users
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Disable Lenis smooth scroll — page uses native scroll */
+  html.lenis body {
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep layout-only transforms for functional elements */
+  .motion-safe-only {
+    transform: none !important;
+  }
+}
+
+/* ============================================
+   CUSTOM CURSOR: hide default pointer on desktop
+   ============================================ */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor:not(.emulate-reduced-motion) body {
+    cursor: none;
+  }
+
+  .has-custom-cursor:not(.emulate-reduced-motion) a,
+  .has-custom-cursor:not(.emulate-reduced-motion) button,
+  .has-custom-cursor:not(.emulate-reduced-motion) [role="button"],
+  .has-custom-cursor:not(.emulate-reduced-motion) .interactive-target {
+    cursor: none;
+  }
+}
+
+/* Hide custom cursor when reduced motion is emulated */
+.emulate-reduced-motion .custom-cursor {
+  display: none !important;
+}
+
+/* ============================================
+   PRINT: clean minimal print styles
+   ============================================ */
+@media print {
+  .noise-overlay,
+  .blueprint-grid,
+  header {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

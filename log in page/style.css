@@ -1,0 +1,448 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#030404;
+  --paper:#a0a0a0;
+  --line:rgba(210,215,214,0.62);
+  --muted:rgba(221,224,222,0.74);
+}
+
+html,body{
+  width:100%;
+  height:100%;
+}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(75,75,72,0.35),transparent 28%),
+    radial-gradient(circle at 50% 50%,rgba(40,43,42,0.34),transparent 44%),
+    linear-gradient(90deg,#010202 0%,#090b0a 30%,#121413 50%,#070808 72%,#010202 100%);
+  color:var(--muted);
+  font-family:"Courier New",Courier,monospace;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 0 38%,rgba(0,0,0,0.30) 70%,rgba(0,0,0,0.86) 100%),
+    linear-gradient(90deg,rgba(0,0,0,0.38),transparent 12% 88%,rgba(0,0,0,0.48));
+}
+
+.filters{
+  position:absolute;
+  width:0;
+  height:0;
+}
+
+.grain{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  pointer-events:none;
+  opacity:0.11;
+  mix-blend-mode:overlay;
+  transform:translateZ(0); /* Promote to own GPU layer — prevents blend from forcing full-page composite */
+  will-change:transform;
+}
+
+.scan{
+  display:none; /* Removed: repeating-gradient + mix-blend-mode:soft-light was forcing full-page compositing every frame */
+}
+
+.flash{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#fff;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 90ms ease;
+  will-change:opacity; /* GPU-accelerate flash transition */
+}
+
+.secure-word{
+  position:fixed;
+  top:46%;
+  left:46%;
+  z-index:3;
+  transform:translate(-50%,-50%);
+  width:max-content;
+  color:rgba(160,160,160,0.48);
+  font-family:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:clamp(120px,22vw,360px);
+  font-weight:900;
+  line-height:0.78;
+  letter-spacing:-0.06em;
+  white-space:nowrap;
+  user-select:none;
+  transition:opacity 0.15s;
+  opacity:0;
+  pointer-events:none;
+}
+
+.monolith-canvas{
+  position:fixed;
+  inset:0;
+  z-index:8;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+}
+
+.lock-core{
+  display:none;
+}
+
+.side{
+  position:fixed;
+  top:8px;
+  bottom:8px;
+  z-index:20;
+  width:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(219,224,224,0.58);
+  font-size:8px;
+  line-height:1;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  writing-mode:vertical-rl;
+  transition:opacity 0.8s ease;
+}
+
+.side--left{
+  left:6px;
+  transform:rotate(180deg);
+}
+
+.side--right{
+  right:6px;
+}
+
+.login{
+  position:fixed;
+  inset:0;
+  z-index:28;
+  pointer-events:none;
+  transition:opacity 0.8s ease;
+}
+
+.field{
+  position:absolute;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  color:var(--muted);
+  pointer-events:auto;
+}
+
+.field--user{
+  left:78px;
+  bottom:140px;
+  width:282px;
+}
+
+.field--code{
+  right:180px;
+  bottom:140px;
+  width:282px;
+}
+
+.field label{
+  font-size:16px;
+  line-height:1;
+  letter-spacing:0.015em;
+  color:rgba(225,229,228,0.80);
+}
+
+.field input{
+  width:100%;
+  height:38px;
+  border:none;
+  border-bottom:1px solid rgba(218,222,221,0.64);
+  border-radius:0;
+  background:transparent;
+  color:#f0f0ee;
+  outline:none;
+  font:24px/1 "Courier New",Courier,monospace;
+  caret-color:#f4f4f2;
+}
+
+.field--code input{
+  height:40px;
+  border:1px solid rgba(218,222,221,0.52);
+  border-radius:5px;
+  padding:0 12px;
+  font-size:18px;
+}
+
+.field input:focus{
+  border-color:rgba(255,255,255,0.92);
+  box-shadow:0 8px 22px rgba(255,255,255,0.05);
+}
+
+/* Custom Cursor Fallback */
+html, body, a, button, input, select, textarea, [role="button"], span, .auth-nav {
+  cursor: none !important;
+}
+
+.prism {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 70px;
+  z-index: 9999;
+  pointer-events: none;
+  margin-left: -3px; /* Align top-left tip coordinate exactly with logical pointer x/y */
+  margin-top: -3px;
+  transform: translate(-100px, -100px) rotate(-19deg);
+  will-change: transform;
+}
+
+/* Static Backplate Light Refraction Ray behind input boxes */
+.prism-refraction {
+  position: absolute;
+  right: 111px;
+  top: 31px;
+  width: 74px;
+  height: 78px;
+  transform: rotate(-19deg);
+  pointer-events: none;
+  z-index: -1;
+  will-change: filter;
+  isolation: isolate;
+  contain: layout style paint; /* Prevents compositing from bleeding to the full page */
+}
+
+.prism-refraction::before {
+  content: "";
+  position: absolute;
+  inset: -120px -280px -100px -80px;
+  background:
+    conic-gradient(from 205deg at 50% 50%,
+      transparent 0deg,
+      rgba(0, 50, 255, 0.0) 5deg,
+      rgba(0, 110, 255, 0.55) 15deg,
+      rgba(0, 255, 200, 0.55) 25deg,
+      rgba(255, 230, 0, 0.55) 35deg,
+      rgba(255, 70, 0, 0.55) 45deg,
+      rgba(255, 0, 120, 0.45) 55deg,
+      transparent 65deg);
+  filter: blur(3px); /* Reduced: 18px→ 5px → 3px — blur cost scales with radius^2 */
+  opacity: 0.85;
+  mix-blend-mode: screen;
+  transform: translateZ(0); /* Promote to own GPU layer so blend stays composited */
+}
+
+/* Sliding Views & Motion Blur Transitions */
+.form-view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+.form-view .field {
+  pointer-events: auto;
+}
+
+.login-view {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.register-view {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+/* State changes for Register active */
+.state-register .login-view {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.state-register .register-view {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Auth Navigation Links */
+.auth-nav {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 10px;
+  color: rgba(220, 222, 221, 0.44);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 180ms ease, text-shadow 180ms ease;
+  user-select: none;
+}
+
+.auth-nav:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.auth-nav-row {
+  display: flex;
+  gap: 22px;
+}
+
+/* ── Desktop “press enter” hint ─────────────────────────────────────── */
+.enter-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(220,222,221,0.22);
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  font-family: "Courier New",Courier,monospace;
+  transition: opacity 0.4s ease;
+}
+
+/* ── Mobile authenticate button ─────────────────────────────────── */
+.auth-btn {
+  display: none; /* hidden on desktop — shown via mobile media query */
+}
+
+.hud--bc{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  z-index:50;
+  min-width:260px;
+  transform:translateX(-50%);
+  color:rgba(230,232,231,0.78);
+  font-size:10px;
+  line-height:1.4;
+  text-align:center;
+  text-transform:uppercase;
+  opacity:0;
+  transition:opacity 180ms ease,color 180ms ease;
+}
+
+.hud--bc.is-visible{opacity:1}
+.hud--bc.is-error{color:#fff}
+.hud--bc.is-success{color:#fff}
+
+.coords{
+  display:none;
+}
+
+@media(max-width:900px){
+  .secure-word{
+    font-size:clamp(88px,25vw,180px);
+    top:45%;
+  }
+
+  .lock-core{
+    width:52px;
+    height:66px;
+  }
+
+  .field--user{
+    left:34px;
+    bottom:46px;
+    width:240px;
+  }
+
+  .field--code{
+    right:34px;
+    bottom:46px;
+    width:240px;
+  }
+
+  .field label{font-size:13px}
+}
+
+@media(max-width:620px){
+  .side{display:none}
+  .prism{display:none} /* No hardware cursor on touch screens */
+
+  .secure-word{
+    top:34%;
+    font-size:clamp(62px,24vw,112px);
+  }
+
+  /* ── Flex-column layout: stack fields flush to the bottom ────── */
+  .form-view{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-end;
+    padding:0 28px 14px;
+    gap:16px;
+  }
+
+  /* Pull fields out of absolute positioning into the flex flow */
+  .field--user,
+  .field--code{
+    position:relative;
+    left:auto;
+    right:auto;
+    bottom:auto;
+    width:100%;
+  }
+
+  /* ── Mobile authenticate button ───────────────────────────── */
+  .auth-btn{
+    display:block;
+    height:44px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(218,222,221,0.52);
+    border-radius:5px;
+    color:rgba(220,222,221,0.80);
+    font-family:"Courier New",Courier,monospace;
+    font-size:11px;
+    letter-spacing:0.10em;
+    text-transform:uppercase;
+    pointer-events:auto;
+    touch-action:manipulation;
+    cursor:none;
+    outline:none;
+    -webkit-tap-highlight-color:transparent;
+    transition:background 180ms ease,border-color 180ms ease,color 180ms ease;
+  }
+
+  .auth-btn:active{
+    background:rgba(255,255,255,0.10);
+    border-color:rgba(255,255,255,0.75);
+    color:#ffffff;
+  }
+
+  /* Hide desktop enter hint */
+  .enter-hint{display:none}
+
+  /* ── Register nav: stacked tap-friendly buttons ─────────────── */
+  .auth-nav-row{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .auth-nav{
+    display:block;
+    text-align:center;
+    padding:10px 12px;
+    border:1px solid rgba(218,222,221,0.20);
+    border-radius:4px;
+    font-size:10px;
+    margin-top:0;
+  }
+}

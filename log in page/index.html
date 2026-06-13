@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Obsidian Monolith Login</title>
+  <link rel="stylesheet" href="style.css?v=40">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="prism" aria-hidden="true">
+    <svg viewBox="0 0 60 70" width="60" height="70">
+      <defs>
+        <!-- Gradients for the 3D crystal facets -->
+        <linearGradient id="facet-left" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+          <stop offset="35%" stop-color="#cfdee8" stop-opacity="0.70" />
+          <stop offset="70%" stop-color="#5c6d79" stop-opacity="0.40" />
+          <stop offset="100%" stop-color="#253036" stop-opacity="0.15" />
+        </linearGradient>
+        
+        <linearGradient id="facet-right" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7ca0b5" stop-opacity="0.50" />
+          <stop offset="50%" stop-color="#202c33" stop-opacity="0.30" />
+          <stop offset="100%" stop-color="#090e12" stop-opacity="0.85" />
+        </linearGradient>
+
+        <linearGradient id="facet-bottom-left" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#455663" stop-opacity="0.30" />
+        </linearGradient>
+
+        <linearGradient id="facet-bottom-right" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+          <stop offset="40%" stop-color="#384954" stop-opacity="0.50" />
+          <stop offset="100%" stop-color="#0d1417" stop-opacity="0.40" />
+        </linearGradient>
+
+        <!-- Dynamic shadows to match screenshot depth -->
+        <filter id="crystal-shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.60" />
+          <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#ffffff" flood-opacity="0.28" />
+        </filter>
+      </defs>
+
+      <g filter="url(#crystal-shadow)">
+        <!-- Facet Fills (Fills only, no strokes to prevent overlapping double lines!) -->
+        <polygon points="30,5 30,46 15,60" fill="url(#facet-left)" />
+        <polygon points="30,5 45,60 30,46" fill="url(#facet-right)" />
+        <polygon points="15,60 30,46 30,52" fill="url(#facet-bottom-left)" />
+        <polygon points="30,46 45,60 30,52" fill="url(#facet-bottom-right)" />
+
+        <!-- Razor-sharp unified outline & single crease highlights -->
+        <polygon points="30,5 45,60 30,52 15,60" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="0.75" />
+        <line x1="30" y1="5" x2="30" y2="52" stroke="rgba(255,255,255,0.92)" stroke-width="0.75" />
+        <polyline points="15,60 30,46 45,60" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.50" />
+      </g>
+    </svg>
+  </div>
+
+  <aside class="side side--left">
+    <span>SYSTEM STATUS: OPTIMAL // LATENCY: 0.0052MS // ENCRYPTION: QUANTUM LEVEL 4096-BIT // REFRACTIVE_INDEX: 2.418 // NODE:_0_94 // PROTOCOL: OBSIDIAN_SECURE</span>
+  </aside>
+  <aside class="side side--right">
+    <span>SYSTEM STATUS: OPTIMAL // REFRACTION INDEX: 2.418 // NODE:_0_94 // TIMESTAMP: <b id="hud-time">2026.05.20 UTC</b> // BUILD: v0.9-alpha // PROTOCOL: OBSIDIAN_SECURE</span>
+  </aside>
+
+  <div class="secure-word" id="access" aria-hidden="true">SECURE</div>
+  <canvas class="monolith-canvas" id="glass-canvas" aria-hidden="true"></canvas>
+
+  <div class="lock-core" aria-hidden="true">
+    <svg viewBox="0 0 92 116" role="img">
+      <circle cx="46" cy="28" r="23"/>
+      <path d="M34 50 L25 112 L67 112 L58 50 Z"/>
+    </svg>
+  </div>
+
+  <main class="login" aria-label="Secure authorization">
+    <!-- LOGIN VIEW -->
+    <div class="form-view login-view" id="view-login">
+      <div class="field field--user">
+        <label for="fid">USER_ID</label>
+        <input type="text" id="fid" autocomplete="username">
+      </div>
+
+      <div class="field field--code">
+        <label for="fpw">ACCESS_CODE</label>
+        <input type="password" id="fpw" autocomplete="current-password">
+        <div class="prism-refraction" aria-hidden="true"></div>
+        <div class="auth-nav" id="btn-to-register">INITIATE_REGISTRATION // [NEW_USER]</div>
+      </div>
+
+      <!-- Desktop only: press enter hint -->
+      <div class="enter-hint" aria-hidden="true">PRESS_ENTER // [AUTHENTICATE]</div>
+      <!-- Mobile only: tap-to-authenticate button -->
+      <button class="auth-btn" id="btn-authenticate" type="button">AUTHENTICATE // [SUBMIT]</button>
+    </div>
+
+    <!-- REGISTER VIEW -->
+    <div class="form-view register-view" id="view-register">
+      <div class="field field--user">
+        <label for="rfid">REG_USER_ID</label>
+        <input type="text" id="rfid" autocomplete="off">
+      </div>
+
+      <div class="field field--code">
+        <label for="rfpw">REG_ACCESS_CODE</label>
+        <input type="password" id="rfpw" autocomplete="off">
+        <div class="prism-refraction" aria-hidden="true"></div>
+        <div class="auth-nav-row">
+          <span class="auth-nav" id="btn-submit-register">CREATE_IDENT // [SAVE]</span>
+          <span class="auth-nav" id="btn-to-login">RETURN_TO_LOGIN // [CANCEL]</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="hud hud--bc" id="hud-status" aria-live="polite"></div>
+  <div class="coords" id="hud-coords" aria-hidden="true">X:0000 Y:0000</div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="app.js?v=40"></script>
+</body>
+</html>

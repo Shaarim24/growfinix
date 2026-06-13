@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Growfinix Events — immersive countdown to the world's most anticipated events." />
+  <meta name="theme-color" content="#04040c" />
+  <title>GROWFINIX EVENTS — Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Custom Cursor ─────────────────────────────────────── -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- ─── Film Grain ────────────────────────────────────────── -->
+  <canvas class="noise-canvas" id="noiseCanvas" aria-hidden="true"></canvas>
+
+  <!-- ─── Ambient Particles ─────────────────────────────────── -->
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- ─── Header ───────────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <div class="header__inner">
+
+      <a class="brand" href="#" aria-label="Growfinix Events — go to top">
+        <svg class="brand__mark" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 28L16 4L28 28Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+          <path d="M9 20L23 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="16" cy="4" r="2.2" fill="currentColor"/>
+        </svg>
+        <span class="brand__name">GROWFINIX</span>
+      </a>
+
+      <!-- Event selector pills -->
+      <nav class="event-nav" aria-label="Select event">
+        <button class="ev-pill ev-pill--active" id="ev0"
+          data-event-idx="0" aria-pressed="true" aria-label="Switch to Signal Drop">
+          <span class="ev-pill__indicator" aria-hidden="true"></span>
+          SIGNAL DROP
+        </button>
+        <button class="ev-pill" id="ev1"
+          data-event-idx="1" aria-pressed="false" aria-label="Switch to Horizon Launch">
+          <span class="ev-pill__indicator" aria-hidden="true"></span>
+          HORIZON LAUNCH
+        </button>
+        <button class="ev-pill" id="ev2"
+          data-event-idx="2" aria-pressed="false" aria-label="Switch to Nova Premiere">
+          <span class="ev-pill__indicator" aria-hidden="true"></span>
+          NOVA PREMIERE
+        </button>
+      </nav>
+
+      <!-- Pause / Resume -->
+      <button class="pause-btn" id="pauseBtn"
+        aria-label="Pause countdown" aria-pressed="false">
+        <svg class="pause-btn__ico pause-btn__ico--pause" viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
+          <rect x="4" y="3" width="4" height="14" rx="1"/>
+          <rect x="12" y="3" width="4" height="14" rx="1"/>
+        </svg>
+        <svg class="pause-btn__ico pause-btn__ico--play" viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
+          <path d="M6 3L17 10L6 17Z"/>
+        </svg>
+        <span class="pause-btn__label" id="pauseLabel">Pause</span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ─── Main ─────────────────────────────────────────────── -->
+  <main class="main" id="main">
+
+    <!-- Background atmosphere -->
+    <div class="atmos" aria-hidden="true">
+      <div class="orb orb--a"></div>
+      <div class="orb orb--b"></div>
+      <div class="orb orb--c"></div>
+      <div class="grid-lines"></div>
+    </div>
+
+    <!-- Ghost watermark text -->
+    <div class="watermark" id="watermark" aria-hidden="true">SIGNAL DROP</div>
+
+    <!-- Event heading -->
+    <div class="event-heading" id="eventHeading">
+      <p class="event-heading__label">
+        <span class="event-heading__pulse" aria-hidden="true"></span>
+        COUNTING DOWN TO
+      </p>
+      <h1 class="event-heading__title" id="eventTitle">SIGNAL DROP</h1>
+      <p class="event-heading__sub" id="eventSub">The defining moment in electronic music</p>
+    </div>
+
+    <!-- Countdown region -->
+    <section class="countdown-wrap" aria-label="Countdown timer">
+
+      <!-- Accessible text updated every second -->
+      <p class="sr-only" id="srTimer" aria-live="polite" aria-atomic="true">
+        Loading countdown…
+      </p>
+
+      <!-- Visual timer — aria-hidden because sr-only handles it -->
+      <div class="countdown" id="countdown" aria-hidden="true">
+
+        <div class="c-unit" id="unit-days">
+          <div class="c-unit__digits">
+            <div class="digit-slot" id="slot-d0"><div class="ds__track"><div class="ds__num ds__num--a">0</div><div class="ds__num ds__num--b">0</div></div></div>
+            <div class="digit-slot" id="slot-d1"><div class="ds__track"><div class="ds__num ds__num--a">0</div><div class="ds__num ds__num--b">0</div></div></div>
+          </div>
+          <span class="c-unit__label">Days</span>
+        </div>
+
+        <div class="c-sep" id="sep1" aria-hidden="true">
+          <div class="c-sep__dot"></div>
+          <div class="c-sep__dot"></div>
+        </div>
+
+        <div class="c-unit" id="unit-hours">
+          <div class="c-unit__digits">
+            <div class="digit-slot" id="slot-h0"><div class="ds__track"><div class="ds__num ds__num--a">0</div><div class="ds__num ds__num--b">0</div></div></div>
+            <div class="digit-slot" id="slot-h1"><div class="ds__track"><div class="ds__num ds__num--a">0</div><div class="ds__num ds__num--b">0</div></div></div>
+          </div>
+          <span class="c-unit__label">Hours</span>
+        </div>
+
+        <div class="c-sep" id="sep2" aria-hidden="true">
+          <div class="c-sep__dot"></div>
+          <div class="c-sep__dot"></div>
+        </div>
+
+        <div class="c-unit" id="unit-minutes">
+          <div class="c-unit__digits">
+            <div class="digit-slot" id="slot-m0"><div class="ds__track"><div class="ds__num ds__num--a">0</div><div class="ds__num ds__num--b">0</div></div></div>
+            <div class="digit-slot" id="slot-m1"><div class="ds__track"><div class="ds__num ds__num--a">0</div><div class="ds__num ds__num--b">0</div></div></div>
+          </div>
+          <span class="c-unit__label">Minutes</span>
+        </div>
+
+        <div class="c-sep" id="sep3" aria-hidden="true">
+          <div class="c-sep__dot"></div>
+          <div class="c-sep__dot"></div>
+        </div>
+
+        <div class="c-unit" id="unit-seconds">
+          <div class="c-unit__digits">
+            <div class="digit-slot" id="slot-s0"><div class="ds__track"><div class="ds__num ds__num--a">0</div><div class="ds__num ds__num--b">0</div></div></div>
+            <div class="digit-slot" id="slot-s1"><div class="ds__track"><div class="ds__num ds__num--a">0</div><div class="ds__num ds__num--b">0</div></div></div>
+          </div>
+          <span class="c-unit__label">Seconds</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Event meta row -->
+    <div class="event-meta" id="eventMeta">
+      <div class="event-meta__item">
+        <span class="event-meta__label">Date</span>
+        <span class="event-meta__val" id="metaDate">04 JUL 2026</span>
+      </div>
+      <div class="event-meta__sep" aria-hidden="true"></div>
+      <div class="event-meta__item">
+        <span class="event-meta__label">Venue</span>
+        <span class="event-meta__val" id="metaVenue">Crypto.com Arena</span>
+      </div>
+      <div class="event-meta__sep" aria-hidden="true"></div>
+      <div class="event-meta__item">
+        <span class="event-meta__label">Location</span>
+        <span class="event-meta__val" id="metaLocation">Los Angeles, CA</span>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <a class="cta-btn" href="#" id="ctaBtn" aria-label="Secure your tickets for Signal Drop">
+        <span class="cta-btn__text">Secure Your Spot</span>
+        <svg class="cta-btn__arrow" viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+          <path d="M4 16L16 4M16 4H8M16 4V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="cta-btn__bg" aria-hidden="true"></div>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ─── Celebration Overlay ───────────────────────────────── -->
+  <div class="celeb" id="celeb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Event is now live">
+    <canvas class="celeb__canvas" id="celebCanvas" aria-hidden="true"></canvas>
+    <div class="celeb__content">
+      <p class="celeb__eyebrow">The wait is over</p>
+      <h2 class="celeb__title" id="celebTitle">SIGNAL DROP</h2>
+      <p class="celeb__is-live">IS LIVE NOW</p>
+      <div class="celeb__rings" aria-hidden="true">
+        <div class="celeb__ring celeb__ring--1"></div>
+        <div class="celeb__ring celeb__ring--2"></div>
+        <div class="celeb__ring celeb__ring--3"></div>
+      </div>
+      <a class="cta-btn celeb__cta" href="#" aria-label="Experience the live event">
+        <span class="cta-btn__text">Experience Live</span>
+        <svg class="cta-btn__arrow" viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+          <path d="M4 16L16 4M16 4H8M16 4V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="cta-btn__bg" aria-hidden="true"></div>
+      </a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
